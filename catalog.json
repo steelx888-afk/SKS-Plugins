@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-20T16:14:00.186Z",
+  "generatedAt": "2026-11-28T08:45:04.366Z",
   "plugins": [
     {
       "id": "docs",
@@ -11,14 +11,14 @@
         "proz",
         "designz"
       ],
-      "version": "1.1.1",
-      "publishedAt": "2026-11-17T11:02:23.091Z",
-      "releaseNotes": "Clearer editing toolbar and table controls; visible, adjustable table borders; packaged template images.",
+      "version": "1.1.2",
+      "publishedAt": "2026-11-28T08:42:38Z",
+      "releaseNotes": "Markdown imported through Chat or the editor now creates native headings, numbered lists, and tables.",
       "platforms": {
         "win32-x64": {
-          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/docs-v1.1.1/DocsX-1.1.1-win-x64.zip",
-          "sha256": "067d80f7472cbf742fcddda579118a66bed9b740fd10b9376250b87c0215e34f",
-          "size": 173836126,
+          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/docs-v1.1.2/DocsX-1.1.2-win-x64.zip",
+          "sha256": "fc835a438225a78a04078b85e1ec82d227934ad3a86f4a87797e7c0c0b3ca572",
+          "size": 173950019,
           "executable": "DocsX.exe"
         }
       }
@@ -95,17 +95,19 @@
         "proz",
         "designz"
       ],
-      "version": "0.1.7",
-      "publishedAt": "2026-11-18T22:14:54.147Z",
-      "releaseNotes": "Uses your Designz account for Agents and FlowX. Restores connected tool results, workflow generation, saved canvases, and bundled templates on Designz 0.1.35.",
+      "version": "0.1.8",
+      "publishedAt": "2026-11-28T08:44:59Z",
+      "releaseNotes": "Supports a personal Provider connection and saves FlowX workflows locally. Includes the StudioX manifest and workflow bridge for hosts that support them.",
       "platforms": {
         "win32-x64": {
-          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/studiox-v0.1.7/StudioX-0.1.7-win-x64.zip",
-          "sha256": "b78e96dee17095ed5b5121ca36100651fad0ca5dd1946e26193dd37bca0cd151",
-          "size": 243109961,
+          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/studiox-v0.1.8/StudioX-0.1.8-win-x64.zip",
+          "sha256": "89e08eee85b155e842231fdff60730c1b7769c280a4cbcddd5eb8808b47801d8",
+          "size": 243086593,
           "executable": "StudioX.exe"
         }
-      }
+      },
+      "personalProvider": true,
+      "chatProtocol": 1
     },
     {
       "id": "tabiix",
