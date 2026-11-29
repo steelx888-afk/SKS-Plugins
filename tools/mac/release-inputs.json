@@ -1,0 +1,13 @@
+{
+  "sourceOwner": "steelx888-afk",
+  "catalogRepository": "steelx888-afk/SKS-Plugins",
+  "targetPlatforms": ["darwin-arm64", "darwin-x64"],
+  "plugins": [
+    { "id": "docs", "label": "DocsX", "repository": "DocsX", "version": "1.1.2", "commit": "9e7339b4977b611c548855a1267bbe53e6954378", "releaseTag": "docs-v1.1.2" },
+    { "id": "meshx", "label": "MeshX", "repository": "MeshX", "version": "0.1.0", "commit": "c5b7997a0195af207367a4b46211ce0d0ebc2468", "releaseTag": "meshx-v0.1.0" },
+    { "id": "slidex", "label": "SLIDEX", "repository": "SLIDEX", "version": "0.2.1", "commit": "e0d982c4c32f1f2d5adf8060583bdbed0b2b8d64", "releaseTag": "slidex-v0.2.1" },
+    { "id": "spreadx", "label": "SpreadX", "repository": "SpreadX", "version": "0.1.5", "commit": "cd168e812683e1e647ab7f032d3665694689a0fa", "releaseTag": "spreadx-v0.1.5" },
+    { "id": "studiox", "label": "StudioX", "repository": "StudioX", "version": "0.1.8", "commit": "fa8dcc0a59c64dd5482cc4926d0ba28fa5e698e7", "releaseTag": "studiox-v0.1.8" },
+    { "id": "tabiix", "label": "Tabiix Management", "repository": "Tabiix-Management", "version": "0.1.0", "commit": "51ed7b1d7e247948967e34befd15f0406bbe82fa", "releaseTag": "tabiix-v0.1.0" }
+  ]
+}

@@ -1,0 +1,54 @@
+diff --git a/electron/localDesk.cjs b/electron/localDesk.cjs
+index effc57c..6ac3b3f 100644
+--- a/electron/localDesk.cjs
++++ b/electron/localDesk.cjs
+@@ -141,7 +141,8 @@ function createLocalDesk({ root, storageFile }) {
+   );
+   const legacyPath = path.join(root, "assets", "spreadx-legacy-drawing-bom.json");
+   const legacy = fs.existsSync(legacyPath) ? JSON.parse(fs.readFileSync(legacyPath, "utf8")) : null;
+-  const bundledXlsxBridge = path.join(root, "electron", "spreadx-xlsx-bridge.exe");
++  const bridgeSuffix = process.platform === "win32" ? ".exe" : "";
++  const bundledXlsxBridge = path.join(root, "electron", "spreadx-xlsx-bridge" + bridgeSuffix);
+   const bundledVersion = (() => {
+     try { return String(JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version || "dev").replace(/[^a-zA-Z0-9.-]/g, "-"); }
+     catch { return "dev"; }
+@@ -149,14 +150,18 @@ function createLocalDesk({ root, storageFile }) {
+   let unpackedXlsxBridge = "";
+ 
+   function xlsxCommand(operation) {
+-    if (!fs.existsSync(bundledXlsxBridge)) return { command: "python", args: [path.join(root, "electron", "xlsx_bridge.py"), operation] };
++    if (!fs.existsSync(bundledXlsxBridge)) return {
++      command: process.platform === "win32" ? "python" : "python3",
++      args: [path.join(root, "electron", "xlsx_bridge.py"), operation],
++    };
+     if (!unpackedXlsxBridge) {
+       const digest = crypto.createHash("sha256").update(fs.readFileSync(bundledXlsxBridge)).digest("hex").slice(0, 12);
+-      const target = path.join(path.dirname(storageFile), `spreadx-xlsx-bridge-${bundledVersion}-${digest}.exe`);
++      const target = path.join(path.dirname(storageFile), `spreadx-xlsx-bridge-${bundledVersion}-${digest}${bridgeSuffix}`);
+       fs.mkdirSync(path.dirname(target), { recursive: true });
+       if (!fs.existsSync(target)) {
+         const temporary = `${target}.${process.pid}.tmp`;
+         fs.copyFileSync(bundledXlsxBridge, temporary);
++        if (process.platform !== "win32") fs.chmodSync(temporary, 0o700);
+         fs.renameSync(temporary, target);
+       }
+       unpackedXlsxBridge = target;
+diff --git a/scripts/build-xlsx-bridge.mjs b/scripts/build-xlsx-bridge.mjs
+index c0b1b6f..f1a9c93 100644
+--- a/scripts/build-xlsx-bridge.mjs
++++ b/scripts/build-xlsx-bridge.mjs
+@@ -4,9 +4,11 @@ import path from "node:path";
+ import { fileURLToPath } from "node:url";
+ 
+ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+-const target = path.join(root, "electron", "spreadx-xlsx-bridge.exe");
+-const result = spawnSync("python", [
+-  "-m", "PyInstaller", "--onefile", "--noconfirm", "--clean", "--windowed",
++const windows = process.platform === "win32";
++const target = path.join(root, "electron", "spreadx-xlsx-bridge" + (windows ? ".exe" : ""));
++const result = spawnSync(process.env.SPREADX_BUILD_PYTHON || (windows ? "python" : "python3"), [
++  "-m", "PyInstaller", "--onefile", "--noconfirm", "--clean",
++  ...(windows ? ["--windowed"] : []),
+   "--name", "spreadx-xlsx-bridge",
+   "--distpath", path.join(root, "electron"),
+   "--workpath", path.join(root, "build", "xlsx-bridge"),
