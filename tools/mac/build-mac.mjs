@@ -30,7 +30,7 @@ const platform = "darwin-" + requestedArch
 const nativeArch = requestedArch === "x64" ? "x86_64" : "arm64"
 
 function run(executable, args, cwd, options = {}) {
-  const result = spawnSync(executable, args, { cwd, stdio: "inherit", timeout: 20 * 60_000, ...options })
+  const result = spawnSync(executable, args, { cwd, stdio: "inherit", timeout: 20 * 60_000, killSignal: "SIGKILL", ...options })
   if (result.error) throw result.error
   if (result.status !== 0) throw Error(`${executable} failed in ${cwd} (${result.status ?? result.signal})` +
     (result.stderr ? "\n" + String(result.stderr).slice(-5000) : ""))
@@ -62,11 +62,11 @@ for (const plugin of selected) {
     assert(existsSync(path.join(app, "dist/index.html")), "Missing production renderer.")
     const electronVersion = read(path.join(app, "node_modules/electron/package.json")).version
     const filters = [
-      /[/\\](?:\.git|release-sks|source|scripts|release|tests|coverage|build|__pycache__)(?:[/\\]|$)/,
+      /^[/\\](?:\.git|release-sks|source|scripts|release|tests|coverage|build|__pycache__)(?:[/\\]|$)/,
       /[/\\]node_modules[/\\]\.cache(?:[/\\]|$)/,
       /[/\\](?:\.env(?:\.[^/\\]+)?|\.npmrc|\.DS_Store|bridge-entry\.cjs|plugin-release\.json)$/,
       /\.(?:pem|p12|pfx|key|log|pyc|map)$/i,
-      ...(config.extraIgnore || []).map(pattern => new RegExp(pattern)),
+      ...(plugin.id === "studiox" ? [] : (config.extraIgnore || []).map(pattern => new RegExp(pattern))),
     ]
     const [packaged] = await packager({
       dir: app,
@@ -79,7 +79,11 @@ for (const plugin of selected) {
       appVersion: plugin.version,
       appBundleId: "com.skstech." + plugin.id,
       electronVersion,
-      ignore: filters,
+      ignore: plugin.id === "studiox" ? file => {
+        if (!file || file === "/") return false
+        if (!/^\/(?:dist|electron|assets|node_modules|package\.json)(?:\/|$)/.test(file)) return true
+        return filters.some(pattern => pattern.test(file))
+      } : filters,
     })
     const appDirectory = plugin.label + ".app"
     const bundle = path.join(packaged, appDirectory)
