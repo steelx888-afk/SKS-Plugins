@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T08:45:04.366Z",
+  "generatedAt": "2026-11-29T11:14:51.726Z",
   "plugins": [
     {
       "id": "docs",
@@ -20,6 +20,12 @@
           "sha256": "fc835a438225a78a04078b85e1ec82d227934ad3a86f4a87797e7c0c0b3ca572",
           "size": 173950019,
           "executable": "DocsX.exe"
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/docs-v1.1.2/DocsX-1.1.2-darwin-arm64.zip",
+          "sha256": "9cfdae70fe2a2821752731c04fbf3e0f1493b2c47f91af835699fcbd2b5d2ef6",
+          "size": 144493130,
+          "executable": "DocsX.app/Contents/MacOS/DocsX"
         }
       }
     },
@@ -41,6 +47,12 @@
           "sha256": "4cfc41cc75501931f75bf68594c0eabc1bd8aba1f3379995ccbd451976c8a52e",
           "size": 179616777,
           "executable": "MeshX.exe"
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/meshx-v0.1.0/MeshX-0.1.0-darwin-arm64.zip",
+          "sha256": "993540b1f59c07915ce6cb4f22c3648458b7d657f53737034916df0eb702649a",
+          "size": 146455076,
+          "executable": "MeshX.app/Contents/MacOS/MeshX"
         }
       }
     },
@@ -62,6 +74,12 @@
           "sha256": "c480efab2f72b1bd64e0c7c05f09df71f0ddefaab099ad2ae1aa83220ffee6eb",
           "size": 266753199,
           "executable": "SLIDEX.exe"
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/slidex-v0.2.1/SLIDEX-0.2.1-darwin-arm64.zip",
+          "sha256": "39a64655446f9e325546632a20fe5df479a1ed42fb2e684740324f751d976c5a",
+          "size": 220367212,
+          "executable": "SLIDEX.app/Contents/MacOS/SLIDEX"
         }
       }
     },
@@ -83,6 +101,12 @@
           "sha256": "bec856a6151743bb5f9f9ccc99871af7aa9389a154bab2e419f08db16b571c44",
           "size": 182241697,
           "executable": "SpreadX.exe"
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/spreadx-v0.1.5/SpreadX-0.1.5-darwin-arm64.zip",
+          "sha256": "821044a261e4ffe90911896b3e7e65d12f3ec21f4910bcc364241efd3d861ca9",
+          "size": 134030142,
+          "executable": "SpreadX.app/Contents/MacOS/SpreadX"
         }
       }
     },
@@ -104,6 +128,12 @@
           "sha256": "89e08eee85b155e842231fdff60730c1b7769c280a4cbcddd5eb8808b47801d8",
           "size": 243086593,
           "executable": "StudioX.exe"
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/studiox-v0.1.8/StudioX-0.1.8-darwin-arm64.zip",
+          "sha256": "13a6d5a725d12b83e0bfec4c5d1c4713472663ae184c6b8374b01da7ecadef02",
+          "size": 204969528,
+          "executable": "StudioX.app/Contents/MacOS/StudioX"
         }
       },
       "personalProvider": true,
@@ -126,6 +156,12 @@
           "sha256": "a2283a46f348e07d44c03210a1d0f1f6b38f6426b2d70126e353fe74f03123c5",
           "size": 144344362,
           "executable": "Tabiix Management.exe"
+        },
+        "darwin-arm64": {
+          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/tabiix-v0.1.0/Tabiix-Management-0.1.0-darwin-arm64.zip",
+          "sha256": "018b18817e0a21fe419b66e43697e513c4aad00b161fcca7f5f18198e58fb9e5",
+          "size": 114741024,
+          "executable": "Tabiix Management.app/Contents/MacOS/Tabiix Management"
         }
       }
     }
