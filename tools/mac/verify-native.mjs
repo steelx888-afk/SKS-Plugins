@@ -6,9 +6,12 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const inputs=JSON.parse(fs.readFileSync(path.join(root,'release-inputs.json'),'utf8'));
-const result={host:'mac-mini-c',arch:process.arch,startedAt:new Date().toISOString(),checks:[]};
+const reportFile=path.join(root,'out/mac-native-verification.zip.json');
+const only=process.env.SKS_VERIFY_ONLY;
+const result=only && fs.existsSync(reportFile) ? JSON.parse(fs.readFileSync(reportFile,'utf8')) : {host:'mac-mini-c',arch:process.arch,startedAt:new Date().toISOString(),checks:[]};
 const run=(binary,args,options={})=>spawnSync(binary,args,{encoding:'utf8',timeout:90000,killSignal:'SIGKILL',...options});
 for(const plugin of inputs.plugins){
+  if(only && plugin.id!==only)continue;
   const check={id:plugin.id,version:plugin.version,passed:false};
   try{
     const filename=`${plugin.label.replace(/[^\w.-]+/g,'-')}-${plugin.version}-darwin-arm64.zip`;
@@ -47,6 +50,7 @@ for(const plugin of inputs.plugins){
     }
     check.passed=!check.diagnosticOnly;
   }catch(error){check.error=error.message;}
+  result.checks=result.checks.filter(row=>row.id!==plugin.id);
   result.checks.push(check);
   fs.writeFileSync(path.join(root,'out/mac-native-verification.zip.json'),JSON.stringify(result,null,2));
   console.log(JSON.stringify({id:check.id,passed:check.passed,error:check.error}));
