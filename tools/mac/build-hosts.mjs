@@ -29,6 +29,13 @@ try{
  report.bun=bun;save();
  for(const product of preparation.products){
   const source=product.source,entry={id:product.id,source,commit:product.commit,status:'dependencies'};report.products.push(entry);report.phase=product.id;save();
+  const launcher=path.join(source,'script/dev-joy.ts');
+  const oldPath=': path.join(app, "node_modules", "electron", "dist", "electron")';
+  const macPath=': path.join(app, "node_modules", "electron", "dist", process.platform === "darwin" ? "Electron.app/Contents/MacOS/Electron" : "electron")';
+  const text=fs.readFileSync(launcher,'utf8');
+  if(text.includes(oldPath))fs.writeFileSync(launcher,text.replace(oldPath,macPath));
+  else if(!text.includes(macPath))throw Error('Unexpected native launcher source; refusing automatic edit');
+  entry.nativeLauncherFix='script/dev-joy.ts: select the native Electron.app executable on darwin';save();
   await run(bun,['install','--frozen-lockfile','--backend=copyfile'],source,1200000);
   await run(bun,['script/verify-lab-install.mjs'],source,60000);
   const uv=path.join(tools,'build-python-tools/bin/uv');
