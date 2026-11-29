@@ -7,6 +7,15 @@ const root=path.dirname(fileURLToPath(import.meta.url));
 const home=os.homedir();
 const run=(cmd,args)=>{const r=spawnSync(cmd,args,{encoding:'utf8',timeout:4000,killSignal:'SIGKILL'});return {status:r.status,output:r.stdout?.trim(),error:r.error?.message};};
 const result={host:os.hostname(),arch:process.arch,at:new Date().toISOString(),apps:[],repositories:[],processes:[]};
+result.locations=[];
+for(const dir of [home,path.join(home,'Desktop'),path.join(home,'Documents'),path.join(home,'Applications'),'/Applications','/Volumes','/Users/Shared',path.join(home,'Library/Application Support/SKS'),path.join(home,'.sks-engineering')]){
+ try{result.locations.push({path:dir,entries:fs.readdirSync(dir)});}catch(error){result.locations.push({path:dir,error:error.code});}
+}
+result.sourceExports=[];
+for(const dir of [path.join(home,'Documents'),path.join(home,'Desktop'),'/Users/Shared','/opt']){
+ if(!fs.existsSync(dir))continue;
+ result.sourceExports.push({root:dir,...run('/usr/bin/find',[dir,'-maxdepth','8','-type','d','-name','node_modules','-prune','-o','-path','*/release/product.json','-print'])});
+}
 for(const dir of ['/Applications',path.join(home,'Applications')]){
  try{for(const name of fs.readdirSync(dir).filter(n=>/SKS|DESIGNZ|LAB/i.test(n))){
   const bundle=path.join(dir,name);
