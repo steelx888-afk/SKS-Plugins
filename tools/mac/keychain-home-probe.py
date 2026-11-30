@@ -5,6 +5,7 @@ import subprocess
 import json
 
 sys.path.insert(0, os.environ['SKS_QA_SOURCE'] + '/services/agent')
+sys.path.insert(0, os.environ['SKS_QA_SOURCE'] + '/services')
 from modules.account import lab_vault
 
 with tempfile.TemporaryDirectory(prefix='sks-keychain-home-') as folder:
