@@ -24,7 +24,11 @@ async function run(cmd,args,cwd=source){
 try{
  await run('git',['fetch','origin','refs/heads/feature/lab-native-mac-1130:refs/remotes/origin/feature/lab-native-mac-1130'],old);
  if(!fs.existsSync(source))await run('git',['worktree','add','--detach',source,'origin/feature/lab-native-mac-1130'],old);
- else {report.sourceStatus=spawnSync('git',['status','--short'],{cwd:source,encoding:'utf8'}).stdout;save();await run('git',['diff','--exit-code']);await run('git',['checkout','--detach','origin/feature/lab-native-mac-1130']);}
+ else {
+  const diff=spawnSync('git',['diff'],{cwd:source,encoding:'utf8'}).stdout.trim();
+  if(diff==='diff --git a/packages/opencode/bin/kilo b/packages/opencode/bin/kilo\nold mode 100644\nnew mode 100755')fs.chmodSync(path.join(source,'packages/opencode/bin/kilo'),0o644);
+  report.sourceStatus=spawnSync('git',['status','--short'],{cwd:source,encoding:'utf8'}).stdout;save();await run('git',['diff','--exit-code']);await run('git',['checkout','--detach','origin/feature/lab-native-mac-1130']);
+ }
  report.phase='dependencies';save();
  if(!fs.existsSync(path.join(source,'node_modules')))await run('/bin/cp',['-cR',path.join(old,'node_modules'),path.join(source,'node_modules')]);
  await run(build.bun,['install','--frozen-lockfile','--backend=copyfile']);
