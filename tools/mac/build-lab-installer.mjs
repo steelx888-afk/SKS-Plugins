@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {spawn} from 'node:child_process';
+import {spawn,spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 const tools=path.dirname(fileURLToPath(import.meta.url));
 const old=path.join(os.homedir(),'Developer/SKS-native-20261130/SKS-LAB');
@@ -24,14 +24,14 @@ async function run(cmd,args,cwd=source){
 try{
  await run('git',['fetch','origin','refs/heads/feature/lab-native-mac-1130:refs/remotes/origin/feature/lab-native-mac-1130'],old);
  if(!fs.existsSync(source))await run('git',['worktree','add','--detach',source,'origin/feature/lab-native-mac-1130'],old);
- else {await run('git',['diff','--exit-code']);await run('git',['checkout','--detach','origin/feature/lab-native-mac-1130']);}
+ else {report.sourceStatus=spawnSync('git',['status','--short'],{cwd:source,encoding:'utf8'}).stdout;save();await run('git',['diff','--exit-code']);await run('git',['checkout','--detach','origin/feature/lab-native-mac-1130']);}
  report.phase='dependencies';save();
  if(!fs.existsSync(path.join(source,'node_modules')))await run('/bin/cp',['-cR',path.join(old,'node_modules'),path.join(source,'node_modules')]);
  await run(build.bun,['install','--frozen-lockfile','--backend=copyfile']);
  report.phase='frontend';save();
  await run(build.bun,['run','--cwd','packages/joy-web','build']);
  await run(build.bun,['build','packages/joy-desktop/workerBrowser.ts','--target=node','--format=cjs','--external=electron','--outfile=packages/joy-desktop/worker-browser.cjs']);
- const out=path.join(root,'output-'+Date.now());report.output=out;report.phase='packaging';save();
+ const out=path.join(root,'output-'+Date.now());report.output=out;report.phase='packaging';report.sourceStatus=spawnSync('git',['status','--short'],{cwd:source,encoding:'utf8'}).stdout;save();
  await run(path.join(old,'.venv/bin/python'),['release/package-mac.py','--output-dir',out,'--bun',build.bun,'--python',path.join(old,'.venv/bin/python')]);
  report.payload=JSON.parse(fs.readFileSync(path.join(out,'mac-payload.json')));report.passed=true;report.phase='built';report.finishedAt=new Date().toISOString();save();
 }catch(error){report.error=error.message;report.phase='failed';save();process.exitCode=1;}
