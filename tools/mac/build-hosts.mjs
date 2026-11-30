@@ -44,6 +44,11 @@ try{
   await run(uv,['pip','install','--python',python,'-r',path.join(source,'services/agent/requirements.txt')],source,1200000);
   entry.python=python;entry.status='building';save();
   env.LAB_CLIENT=product.product.clientId;env.SKS_APP_ID=product.id;env.SKS_APP_NAME=product.product.name;
+  // Vite instantiates the company adapter even during a production build.
+  // Supply isolated build state, just as the source launcher does at runtime.
+  env.JOY_WORK_ROOT=path.join(root,'build-state',product.id);
+  env.JOY_PROJECT_DIR=source;
+  fs.mkdirSync(env.JOY_WORK_ROOT,{recursive:true});
   await run(bun,['run','--cwd','packages/joy-web','build'],source,600000);
   await run(bun,['build','packages/joy-desktop/workerBrowser.ts','--target','node','--format','cjs','--external','electron','--outfile','packages/joy-desktop/worker-browser.cjs'],source,60000);
   entry.status='built';entry.finishedAt=new Date().toISOString();save();
