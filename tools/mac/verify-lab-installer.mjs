@@ -37,8 +37,13 @@ try{
  const python=path.join(target,'Contents/Resources/runtime/tools/python/bin/python3');
  run(python,['-c','import jsonschema, numpy, sqlite_vec, PIL, psutil; print("Bundled Python imports passed")']);
  report.checks.push('Relocated bundled Python imports passed');save();
+ run(python,[path.join(build.source,'release/test_mac_archive.py')]);
+ run(python,[path.join(build.source,'release/validate-mac-archive.py'),build.payload.files.find(x=>x.name.endsWith('.zip')).file,'SKS LAB.app']);
+ report.checks.push('Archive traversal regressions and actual update ZIP validation passed');save();
  report.startup=await boot();report.checks.push('Installed app engine, modules and native desktop ready with system-only PATH');save();
  await stop();
+ run('/usr/bin/codesign',['--verify','--deep','--strict',target]);
+ report.checks.push('Application signature remains valid after first startup');save();
  const sentinel=path.join(profile,'runtime/preservation-check.json');fs.writeFileSync(sentinel,JSON.stringify({chat:'sentinel-chat',settings:'sentinel-settings',brain:'sentinel-brain'}));
  const prior=path.join(qa,'Applications/SKS LAB previous.app');fs.renameSync(target,prior);
  run('/usr/bin/ditto',[path.join(mount,'SKS LAB.app'),target]);
