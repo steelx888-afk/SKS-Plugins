@@ -14,7 +14,7 @@ try{
  const remote=spawnSync('git',['ls-remote','origin','refs/heads/main'],{cwd:build.source,encoding:'utf8'});
  if(remote.status!==0||remote.stdout.split(/\s/)[0]!==report.sourceCommit)throw Error('Published source main does not match native package');
  for(const file of build.payload.files){const hash=createHash('sha256');for await(const part of fs.createReadStream(file.file))hash.update(part);if(hash.digest('hex')!==file.sha256||fs.statSync(file.file).size!==file.size)throw Error('Artifact changed since build');}
- const releases=JSON.parse(gh(['api',`repos/${repo}/releases?per_page=30`]));
+ const releases=JSON.parse(gh(['api',`repos/${repo}/releases?per_page=100`]));
  let release=releases.find(x=>x.tag_name===tag);
  // Existing versioned assets remain immutable; adding the verified Mac platform is allowed.
  if(!release){
@@ -22,7 +22,7 @@ try{
   gh(['release','create',tag,'--repo',repo,'--draft','--title',`SKS PROZ ${report.version} for Mac`,'--notes-file',notes]);
  }
  report.phase='uploading';save();
- release=JSON.parse(gh(['api',`repos/${repo}/releases?per_page=30`])).find(x=>x.tag_name===tag);
+ release=JSON.parse(gh(['api',`repos/${repo}/releases?per_page=100`])).find(x=>x.tag_name===tag);
  if(!release)throw Error('Draft release not found');
  const endpoint=`repos/${repo}/releases/${release.id}`;
  for(const file of build.payload.files){
@@ -38,4 +38,5 @@ try{
  if(release.draft||!release.published_at)throw Error('Release is not public');
  report.phase='published';report.url=release.html_url;report.assets=release.assets.map(x=>({name:x.name,size:x.size,digest:x.digest,url:x.browser_download_url}));report.verifiedAt=new Date().toISOString();save();
 }catch(error){report.error=error.message;report.phase='failed';save();process.exitCode=1;}
+
 
