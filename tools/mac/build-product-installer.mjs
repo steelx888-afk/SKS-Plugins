@@ -2,8 +2,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {spawn,spawnSync} from 'node:child_process';
-const [id,pin]=process.argv.slice(2);
+const [id,pin,branch='main']=process.argv.slice(2);
 if(!['proz','designz'].includes(id)||!/^[a-f0-9]{40}$/.test(pin||'')||process.platform!=='darwin'||process.arch!=='arm64')throw Error('Expected product and exact source commit on Apple silicon');
+if(!/^[a-zA-Z0-9][a-zA-Z0-9._/-]*$/.test(branch))throw Error('Invalid source branch');
 const name='SKS '+id.toUpperCase(),tools=import.meta.dirname;
 const prior=path.join(os.homedir(),'Developer/SKS-native-20261130/SKS-LAB');
 const host=JSON.parse(fs.readFileSync(path.join(tools,'out/mac-host-build.zip.json')));
@@ -19,7 +20,7 @@ async function run(cmd,args,cwd=source){
  await new Promise((resolve,reject)=>{child.once('error',reject);child.once('exit',code=>code===0?resolve():reject(Error(path.basename(cmd)+' failed: '+code)));});
 }
 try{
- await run('gh',['repo','clone',`steelx888-afk/SKS-${id.toUpperCase()}`,source,'--','--depth=1','--branch','main'],root);
+ await run('gh',['repo','clone',`steelx888-afk/SKS-${id.toUpperCase()}`,source,'--','--depth=1','--branch',branch],root);
  const commit=spawnSync('git',['rev-parse','HEAD'],{cwd:source,encoding:'utf8'}).stdout.trim();
  if(commit!==pin)throw Error('Remote main differs from approved source pin');
  const identity=JSON.parse(fs.readFileSync(path.join(source,'release/product.json')));

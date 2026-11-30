@@ -11,7 +11,8 @@ const qa=fs.mkdtempSync(path.join(os.homedir(),'Library/Caches/'+id+'-installer-
 const report={startedAt:new Date().toISOString(),sourceCommit:build.payload.sourceCommit,version:build.payload.version,qa,checks:[],passed:false};
 const output=path.join(tools,'out/'+id+'-mac-installer-verification.zip.json');
 const save=()=>fs.writeFileSync(output,JSON.stringify(report,null,2));save();
-const deadline=Date.now()+300000;
+const deadline=Math.min(Date.now()+300000,Date.parse(process.env.SKS_VERIFY_DEADLINE||'2026-11-30T06:03:39Z'));
+if(Date.now()>=deadline)throw Error('Authorized native verification window has expired');
 const run=(cmd,args)=>{const r=spawnSync(cmd,args,{env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'},encoding:'utf8',timeout:Math.max(1,Math.min(90000,deadline-Date.now())),maxBuffer:2*1024*1024});if(r.status!==0||r.error)throw Error(path.basename(cmd)+': '+(r.error?.message||r.stderr).slice(-1000));return r.stdout;};
 let child,mounted=false;
 const mount=path.join(qa,'mount'),target=path.join(qa,'Applications/'+name+'.app'),profile=path.join(qa,'profile');
