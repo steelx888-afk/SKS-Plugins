@@ -49,4 +49,5 @@ try{
   entry.status='built';entry.finishedAt=new Date().toISOString();save();
  }
  report.passed=true;report.phase='built';report.finishedAt=new Date().toISOString();save();
+ await import('./verify-hosts.mjs');
 }catch(error){report.error=error.message;save();process.exitCode=1;}
