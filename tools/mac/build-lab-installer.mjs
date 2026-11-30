@@ -22,7 +22,7 @@ async function run(cmd,args,cwd=source){
  try{await new Promise((resolve,reject)=>{p.on('error',reject);p.on('exit',code=>code===0?resolve():reject(Error(path.basename(cmd)+' failed: '+code)));});}finally{fs.closeSync(log);}
 }
 try{
- await run('git',['fetch','origin','feature/lab-native-mac-1130'],old);
+ await run('git',['fetch','origin','refs/heads/feature/lab-native-mac-1130:refs/remotes/origin/feature/lab-native-mac-1130'],old);
  if(!fs.existsSync(source))await run('git',['worktree','add','--detach',source,'origin/feature/lab-native-mac-1130'],old);
  else {await run('git',['diff','--exit-code']);await run('git',['checkout','--detach','origin/feature/lab-native-mac-1130']);}
  report.phase='dependencies';save();
