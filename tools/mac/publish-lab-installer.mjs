@@ -22,17 +22,19 @@ try{
   gh(['release','create',tag,'--repo',repo,'--draft','--title',`SKS LAB ${report.version} for Mac`,'--notes-file',notes]);
  }
  report.phase='uploading';save();
- release=JSON.parse(gh(['api',`repos/${repo}/releases/tags/${tag}`]));
+ release=JSON.parse(gh(['api',`repos/${repo}/releases?per_page=30`])).find(x=>x.tag_name===tag);
+ if(!release)throw Error('Draft release not found');
+ const endpoint=`repos/${repo}/releases/${release.id}`;
  for(const file of build.payload.files){
   const existing=release.assets.find(x=>x.name===file.name);
   if(existing){if(existing.digest!==`sha256:${file.sha256}`||existing.size!==file.size)throw Error('Conflicting existing asset');continue;}
   gh(['release','upload',tag,file.file,'--repo',repo]);
  }
- release=JSON.parse(gh(['api',`repos/${repo}/releases/tags/${tag}`]));
+ release=JSON.parse(gh(['api',endpoint]));
  for(const file of build.payload.files){const asset=release.assets.find(x=>x.name===file.name);if(!asset||asset.state!=='uploaded'||asset.size!==file.size||asset.digest!==`sha256:${file.sha256}`)throw Error('Hosted asset verification failed');}
  report.phase='publishing';save();
  gh(['release','edit',tag,'--repo',repo,'--draft=false','--latest=false']);
- release=JSON.parse(gh(['api',`repos/${repo}/releases/tags/${tag}`]));
+ release=JSON.parse(gh(['api',endpoint]));
  if(release.draft||!release.published_at)throw Error('Release is not public');
  report.phase='published';report.url=release.html_url;report.assets=release.assets.map(x=>({name:x.name,size:x.size,digest:x.digest,url:x.browser_download_url}));report.verifiedAt=new Date().toISOString();save();
 }catch(error){report.error=error.message;report.phase='failed';save();process.exitCode=1;}
