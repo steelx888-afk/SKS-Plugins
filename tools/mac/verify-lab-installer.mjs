@@ -11,7 +11,7 @@ const report={startedAt:new Date().toISOString(),sourceCommit:build.payload.sour
 const output=path.join(tools,'out/lab-mac-installer-verification.zip.json');
 const save=()=>fs.writeFileSync(output,JSON.stringify(report,null,2));save();
 const deadline=Date.now()+300000;
-const run=(cmd,args)=>{const r=spawnSync(cmd,args,{encoding:'utf8',timeout:Math.max(1,Math.min(90000,deadline-Date.now())),maxBuffer:2*1024*1024});if(r.status!==0||r.error)throw Error(path.basename(cmd)+': '+(r.error?.message||r.stderr).slice(-1000));return r.stdout;};
+const run=(cmd,args)=>{const r=spawnSync(cmd,args,{env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'},encoding:'utf8',timeout:Math.max(1,Math.min(90000,deadline-Date.now())),maxBuffer:2*1024*1024});if(r.status!==0||r.error)throw Error(path.basename(cmd)+': '+(r.error?.message||r.stderr).slice(-1000));return r.stdout;};
 let child,mounted=false;
 const mount=path.join(qa,'mount'),target=path.join(qa,'Applications/SKS LAB.app'),profile=path.join(qa,'profile');
 async function stop(){if(child&&child.exitCode===null){child.kill('SIGTERM');const end=Date.now()+8000;while(child.exitCode===null&&child.signalCode===null&&Date.now()<end)await new Promise(r=>setTimeout(r,100));if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');}}
