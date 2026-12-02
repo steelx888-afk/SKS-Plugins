@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T04:56:18.508Z",
+  "generatedAt": "2026-12-02T06:10:22.370Z",
   "plugins": [
     {
       "id": "docs",
@@ -11,14 +11,14 @@
         "proz",
         "designz"
       ],
-      "version": "1.1.2",
-      "publishedAt": "2026-11-28T08:42:38Z",
-      "releaseNotes": "Markdown imported through Chat or the editor now creates native headings, numbered lists, and tables.",
+      "version": "1.2.0",
+      "publishedAt": "2026-12-02T06:10:22.370Z",
+      "releaseNotes": "Windows x64: DocsX 1.2.0 adds independent code authoring, revisioned DOCX/PDF previews, direct human typing, table dimensions and page orientation controls, with bundled Python and LibreOffice. Verified headlessly through the current LAB and Designz managed plugin adapters. AI file operations require the current host artifact adapter. macOS retains the existing 1.1.2 build.",
       "platforms": {
         "win32-x64": {
-          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/docs-v1.1.2/DocsX-1.1.2-win-x64.zip",
-          "sha256": "fc835a438225a78a04078b85e1ec82d227934ad3a86f4a87797e7c0c0b3ca572",
-          "size": 173950019,
+          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/docs-v1.2.0/DocsX-1.2.0-win-x64.zip",
+          "sha256": "43619efe0ad22945b04396eaea6977ec045a9a71c1e11ca0d5e9c573d50e1b83",
+          "size": 702916595,
           "executable": "DocsX.exe"
         },
         "darwin-arm64": {
