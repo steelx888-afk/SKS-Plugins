@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T01:53:20.338661Z",
+  "generatedAt": "2026-12-06T16:38:52.320464Z",
   "plugins": [
     {
       "id": "docs",
@@ -65,14 +65,14 @@
         "proz",
         "designz"
       ],
-      "version": "0.3.0",
-      "publishedAt": "2026-12-02T04:56:18.508Z",
-      "releaseNotes": "Template homepage, refreshed settings, and fixes for numeric adjustments, slide resizing, and text undo.",
+      "version": "0.4.0",
+      "publishedAt": "2026-12-06T16:38:52.320464Z",
+      "releaseNotes": "Windows x64: code-authored native scenes, revision-safe templates and existing-result edits, background rendering/export, and import for supported PPTX/POTX, PDF, images and text. Manual editor functions remain available. AI file operations require updated LAB/DESIGNZ host integrations, verified locally. PDF pages are image backgrounds; PPTX fidelity is partial. macOS retains the existing 0.3.0 build.",
       "platforms": {
         "win32-x64": {
-          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/slidex-v0.3.0/SLIDEX-0.3.0-win-x64.zip",
-          "sha256": "d727de092d3d6b0b0b9d2543bfc31f835384fac1589a16c73a9b2fac1ee63e46",
-          "size": 221300580,
+          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/slidex-v0.4.0/SLIDEX-0.4.0-win-x64.zip",
+          "sha256": "e111159bdc3a35d9f66695a62f37bd0afa2bb6d6465ee1b6e97f3806ef72889e",
+          "size": 221847508,
           "executable": "SLIDEX.exe"
         },
         "darwin-arm64": {
