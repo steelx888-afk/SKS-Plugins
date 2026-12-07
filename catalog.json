@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T16:38:52.320464Z",
+  "generatedAt": "2026-12-07T06:34:26.349Z",
   "plugins": [
     {
       "id": "docs",
@@ -65,14 +65,14 @@
         "proz",
         "designz"
       ],
-      "version": "0.4.0",
-      "publishedAt": "2026-12-06T16:38:52.320464Z",
-      "releaseNotes": "Windows x64: code-authored native scenes, revision-safe templates and existing-result edits, background rendering/export, and import for supported PPTX/POTX, PDF, images and text. Manual editor functions remain available. AI file operations require updated LAB/DESIGNZ host integrations, verified locally. PDF pages are image backgrounds; PPTX fidelity is partial. macOS retains the existing 0.3.0 build.",
+      "version": "0.4.1",
+      "publishedAt": "2026-12-07T06:34:26.349Z",
+      "releaseNotes": "Windows x64: fixes overlapping contact text in the hospitality template, replaces its QR placeholder with an editable website QR, and fixes stuck background render jobs with terminal failure reporting. Verified headlessly against the packaged app; LAB hospitality generation completed unattended with the render fix. AI file operations require current LAB/DESIGNZ host integrations. Existing saved presentations are unchanged. macOS retains the existing 0.3.0 build.",
       "platforms": {
         "win32-x64": {
-          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/slidex-v0.4.0/SLIDEX-0.4.0-win-x64.zip",
-          "sha256": "e111159bdc3a35d9f66695a62f37bd0afa2bb6d6465ee1b6e97f3806ef72889e",
-          "size": 221847508,
+          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/slidex-v0.4.1/SLIDEX-0.4.1-win-x64.zip",
+          "sha256": "54a7c85af56406b79cf07ca2be4c3510018ce0a916f7dde8ea206b888e07f66d",
+          "size": 221848801,
           "executable": "SLIDEX.exe"
         },
         "darwin-arm64": {
