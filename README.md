@@ -32,6 +32,8 @@ node tools/release-plugin.mjs --app-dir "C:\Users\vinsx\OneDrive\Desktop\SLIDEX 
 
 The tool builds the app, packages a portable Windows x64 folder, creates `<id>-v<version>` on this repo, uploads the ZIP, and updates `catalog.json`.
 
+For SpreadX 0.1.7 and later, reuse its verified `package:windows` output instead of the legacy generic packager: its headless file protocol requires `resources/app/scripts/artifacts.cjs` and real filesystem access to templates and the workbook worker. ZIP the **contents** of the portable directory so `SpreadX.exe` and `resources/` sit at the archive root. Publish the ZIP to this public repository, verify anonymous download and its SHA-256, then update SpreadX's Windows catalog entry. A release in the private SpreadX source repository alone is not discoverable by installed hosts. Verify the upgrade through the actual plugin manager in a disposable profile before reporting it available.
+
 Useful flags:
 
 - `--skip-build` reuse an existing build

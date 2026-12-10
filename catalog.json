@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T06:34:26.349Z",
+  "generatedAt": "2026-12-10T09:21:03.039493Z",
   "plugins": [
     {
       "id": "docs",
@@ -92,14 +92,14 @@
         "proz",
         "designz"
       ],
-      "version": "0.1.5",
-      "publishedAt": "2026-11-20T16:13:47Z",
-      "releaseNotes": "## Product Manufacturing Master\n\n- Keep blank cells blank in all five sheets, including column A in Product Summary and Cost Breakdown.\n- Correct the summary and cost totals affected by the extra zeros. The template's 1,670 formulas and calculated values were checked against the original workbook in Excel.\n- Correct the imported cells when opening a master created in 0.1.4. Untouched XLSX exports still match the original workbook byte for byte.",
+      "version": "0.1.7",
+      "publishedAt": "2026-12-10T09:21:03.039493Z",
+      "releaseNotes": "Windows x64: SpreadX 0.1.7 adds code-authored workbook files, template-preserving revisions, conflict checks, manual editor improvements and persistent 50%-200% zoom (85% default). PMM formulas and dropdowns cover rows 7-206. The bundled workbook worker needs no system Python. AI file workflows require the updated SKS host adapter; optional PDF rendering requires LibreOffice. macOS retains its existing 0.1.5 build; this publication updates Windows only.",
       "platforms": {
         "win32-x64": {
-          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/spreadx-v0.1.5/SpreadX-0.1.5-win-x64.zip",
-          "sha256": "bec856a6151743bb5f9f9ccc99871af7aa9389a154bab2e419f08db16b571c44",
-          "size": 182241697,
+          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/spreadx-v0.1.7/SpreadX-0.1.7-win-x64.zip",
+          "sha256": "cd5eb4f5d82edc5a5a3faacc56b5addcc7a19185415563a49eaf4f7fb7c98da5",
+          "size": 176241298,
           "executable": "SpreadX.exe"
         },
         "darwin-arm64": {
