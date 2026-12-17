@@ -1,34 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T09:43:27.549Z",
+  "generatedAt": "2026-12-17T08:12:43.798Z",
   "plugins": [
-    {
-      "id": "docs",
-      "label": "DocsX",
-      "note": "Documents and AI writing workspace.",
-      "products": [
-        "lab",
-        "proz",
-        "designz"
-      ],
-      "version": "1.2.1",
-      "publishedAt": "2026-12-10T09:27:11.161Z",
-      "releaseNotes": "Windows x64: DocsX 1.2.1 packages updated code-based AI authoring guidance and compatibility checks for LAB and Designz. The updated host backend enforces file-only AI access. macOS retains its existing 1.1.2 package.",
-      "platforms": {
-        "win32-x64": {
-          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/docs-v1.2.1/DocsX-1.2.1-win-x64.zip",
-          "sha256": "912ea243b727e40e280512ebf0eac8cc08159a2f3d852765719865d8801b434e",
-          "size": 706616681,
-          "executable": "DocsX.exe"
-        },
-        "darwin-arm64": {
-          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/docs-v1.1.2/DocsX-1.1.2-darwin-arm64.zip",
-          "sha256": "9cfdae70fe2a2821752731c04fbf3e0f1493b2c47f91af835699fcbd2b5d2ef6",
-          "size": 144493130,
-          "executable": "DocsX.app/Contents/MacOS/DocsX"
-        }
-      }
-    },
     {
       "id": "meshx",
       "label": "MeshX",
@@ -53,60 +26,6 @@
           "sha256": "993540b1f59c07915ce6cb4f22c3648458b7d657f53737034916df0eb702649a",
           "size": 146455076,
           "executable": "MeshX.app/Contents/MacOS/MeshX"
-        }
-      }
-    },
-    {
-      "id": "slidex",
-      "label": "SLIDEX",
-      "note": "Presentations and visual design workspace.",
-      "products": [
-        "lab",
-        "proz",
-        "designz"
-      ],
-      "version": "0.4.2",
-      "publishedAt": "2026-12-10T09:43:27.549Z",
-      "releaseNotes": "Windows x64: fixes toolbar overlap when attaching a design to chat, removes fixed image upload limits in the local editor, and gives specific upload errors. Large embedded images can be saved and reopened. macOS retains the existing 0.3.0 package.",
-      "platforms": {
-        "win32-x64": {
-          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/slidex-v0.4.2/SLIDEX-0.4.2-win-x64.zip",
-          "sha256": "138c32c39956a71b872076e4ba965d3ffb6c03121d89ab40547daab4e27ec854",
-          "size": 221849891,
-          "executable": "SLIDEX.exe"
-        },
-        "darwin-arm64": {
-          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/slidex-v0.3.0/SLIDEX-0.3.0-darwin-arm64.zip",
-          "sha256": "8ce3925177e0cb22642f74fbaf73db0ea1441ea6702681edbde246e4dd237adf",
-          "size": 188774862,
-          "executable": "SLIDEX.app/Contents/MacOS/SLIDEX"
-        }
-      }
-    },
-    {
-      "id": "spreadx",
-      "label": "SpreadX",
-      "note": "Spreadsheets, templates, XLSX exchange, and drawing attachments.",
-      "products": [
-        "lab",
-        "proz",
-        "designz"
-      ],
-      "version": "0.1.7",
-      "publishedAt": "2026-12-10T09:21:03.039493Z",
-      "releaseNotes": "Windows x64: SpreadX 0.1.7 adds code-authored workbook files, template-preserving revisions, conflict checks, manual editor improvements and persistent 50%-200% zoom (85% default). PMM formulas and dropdowns cover rows 7-206. The bundled workbook worker needs no system Python. AI file workflows require the updated SKS host adapter; optional PDF rendering requires LibreOffice. macOS retains its existing 0.1.5 build; this publication updates Windows only.",
-      "platforms": {
-        "win32-x64": {
-          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/spreadx-v0.1.7/SpreadX-0.1.7-win-x64.zip",
-          "sha256": "cd5eb4f5d82edc5a5a3faacc56b5addcc7a19185415563a49eaf4f7fb7c98da5",
-          "size": 176241298,
-          "executable": "SpreadX.exe"
-        },
-        "darwin-arm64": {
-          "url": "https://github.com/steelx888-afk/SKS-Plugins/releases/download/spreadx-v0.1.5/SpreadX-0.1.5-darwin-arm64.zip",
-          "sha256": "821044a261e4ffe90911896b3e7e65d12f3ec21f4910bcc364241efd3d861ca9",
-          "size": 134030142,
-          "executable": "SpreadX.app/Contents/MacOS/SpreadX"
         }
       }
     },
